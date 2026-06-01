@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # 🔬 DermAI — Skin Disease Classification System
 
 > AI-powered skin disease detection using MobileNetV2 Transfer Learning
@@ -216,3 +217,6 @@ python download_data.py --verify
 ---
 
 *DermAI — Built with MobileNetV2 Transfer Learning | TensorFlow | Streamlit*
+=======
+# Skin-Disease-Detector
+>>>>>>> 581ca75d840b529efa88ec80d3c4807c9194a27b
