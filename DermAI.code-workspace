@@ -1,0 +1,135 @@
+{
+  "folders": [
+    {
+      "path": "."
+    }
+  ],
+  "settings": {
+    "python.defaultInterpreterPath": "${workspaceFolder}/venv/bin/python",
+    "python.formatting.provider": "black",
+    "editor.formatOnSave": true,
+    "files.exclude": {
+      "**/__pycache__": true,
+      "**/*.pyc": true,
+      ".git": true
+    },
+    "python.linting.enabled": true,
+    "python.linting.pylintEnabled": false,
+    "python.linting.flake8Enabled": true,
+    "editor.rulers": [88],
+    "editor.tabSize": 4,
+    "editor.insertSpaces": true,
+    "[python]": {
+      "editor.defaultFormatter": "ms-python.black-formatter"
+    }
+  },
+  "launch": {
+    "version": "0.2.0",
+    "configurations": [
+      {
+        "name": "▶ Run Streamlit App",
+        "type": "python",
+        "request": "launch",
+        "module": "streamlit",
+        "args": ["run", "app.py", "--server.port=8501"],
+        "console": "integratedTerminal",
+        "justMyCode": true
+      },
+      {
+        "name": "🧠 Train Model",
+        "type": "python",
+        "request": "launch",
+        "program": "${workspaceFolder}/train_model.py",
+        "args": ["--data", "data/dermnet"],
+        "console": "integratedTerminal",
+        "justMyCode": true
+      },
+      {
+        "name": "📊 Evaluate Model",
+        "type": "python",
+        "request": "launch",
+        "program": "${workspaceFolder}/evaluate.py",
+        "console": "integratedTerminal",
+        "justMyCode": true
+      },
+      {
+        "name": "📥 Download Dataset (Kaggle)",
+        "type": "python",
+        "request": "launch",
+        "program": "${workspaceFolder}/download_data.py",
+        "args": ["--kaggle"],
+        "console": "integratedTerminal",
+        "justMyCode": true
+      },
+      {
+        "name": "🔍 Test Prediction",
+        "type": "python",
+        "request": "launch",
+        "program": "${workspaceFolder}/predict_test.py",
+        "args": ["--image", "${input:imagePath}"],
+        "console": "integratedTerminal",
+        "justMyCode": true
+      }
+    ],
+    "inputs": [
+      {
+        "id": "imagePath",
+        "type": "promptString",
+        "description": "Path to skin image",
+        "default": "test_image.jpg"
+      }
+    ]
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "Install Requirements",
+        "type": "shell",
+        "command": "pip install -r requirements.txt",
+        "group": "build",
+        "presentation": {
+          "reveal": "always",
+          "panel": "shared"
+        }
+      },
+      {
+        "label": "Setup Dataset (Kaggle)",
+        "type": "shell",
+        "command": "python download_data.py --kaggle",
+        "group": "build"
+      },
+      {
+        "label": "Train Model",
+        "type": "shell",
+        "command": "python train_model.py",
+        "group": "build",
+        "presentation": {
+          "reveal": "always",
+          "panel": "new"
+        }
+      },
+      {
+        "label": "Run App",
+        "type": "shell",
+        "command": "streamlit run app.py",
+        "group": "test",
+        "isBackground": true,
+        "presentation": {
+          "reveal": "always",
+          "panel": "shared"
+        }
+      }
+    ]
+  },
+  "extensions": {
+    "recommendations": [
+      "ms-python.python",
+      "ms-python.black-formatter",
+      "ms-toolsai.jupyter",
+      "ms-python.flake8",
+      "tamasfe.even-better-toml",
+      "github.copilot"
+    ]
+  }
+}
